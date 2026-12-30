@@ -4,7 +4,7 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 
-const petals = Array.from({ length: 16 }, (_, i) => ({
+const petals = Array.from({ length: 11 }, (_, i) => ({
   id: i,
   left: `${(i * 37 + 11) % 100}%`,
   delay: (i % 8) * 0.8,
@@ -23,6 +23,8 @@ function GaneshArtwork() {
         alt="Shri Ganesh Ji"
         width={736}
         height={1308}
+        sizes="(max-width: 600px) 76vw, 500px"
+        quality={75}
         priority
         className="ganesh-original-image"
       />
@@ -66,7 +68,7 @@ export default function GaneshOpening({ onNext }: { onNext: () => void }) {
       <div className="ganesh-grain"/>
       <div className="ganesh-aura"/>
       <div className="ganesh-particles">
-        {Array.from({ length: 12 }, (_, i) => (
+        {Array.from({ length: 8 }, (_, i) => (
           <span key={i} className="gold-particle" style={{ left: `${(i * 43) % 100}%`, top: `${(i * 29) % 100}%` }}/>
         ))}
       </div>
@@ -93,7 +95,7 @@ export default function GaneshOpening({ onNext }: { onNext: () => void }) {
           <span>✧</span><span>✧</span><span>✧</span><span>✧</span>
         </div>
         <div className="floral-toran" aria-hidden="true">
-          {Array.from({ length: 17 }, (_, i) => <span key={i}>✿</span>)}
+          {Array.from({ length: 13 }, (_, i) => <span key={i}>✿</span>)}
         </div>
         <div className="temple-bells" aria-hidden="true">
           <span>♟</span>
@@ -159,13 +161,20 @@ export default function GaneshOpening({ onNext }: { onNext: () => void }) {
           transition={{ delay: 4 }}
         >
           <span className="ganesh-scroll-link">
-            <span>BEGIN THE CELEBRATION</span>
+            <span>TAP TO OPEN THE INVITATION</span>
             <div>↓</div>
           </span>
         </motion.div>
       </div>
 
         </motion.button>
+      )}
+      {bookOpening && !bookOpened && (
+        <div className="wedding-rocket-fireworks" aria-hidden="true">
+          <span className="rocket-launch rocket-left"><i /></span>
+          <span className="rocket-launch rocket-center"><i /></span>
+          <span className="rocket-launch rocket-right"><i /></span>
+        </div>
       )}
     </main>
   );

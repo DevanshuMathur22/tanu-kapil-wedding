@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "motion/react";
 
 export default function CelebrationScene() {
@@ -54,12 +55,19 @@ export default function CelebrationScene() {
             <span className="mehendi-diya diya-left">🪔</span>
             <span className="mehendi-diya diya-right">🪔</span>
           </div>
+          <div className="mehendi-frame-rails" aria-hidden="true">
+            <span className="mehendi-frame-rail rail-left">✿<i>✧</i>❧<i>✧</i>❀</span>
+            <span className="mehendi-frame-rail rail-right">✿<i>✧</i>❧<i>✧</i>❀</span>
+          </div>
           <div className="mehendi-artwork">
-            <img
+            <Image
               src="/mehendi-ceremony.jpg"
               alt="Traditional Mehendi ceremony with floral swing and bride"
+              width={900}
+              height={1600}
+              sizes="(max-width: 600px) calc(100vw - 48px), min(900px, 100vw - 100px)"
+              quality={75}
               loading="lazy"
-              decoding="async"
             />
             <div className="mehendi-shlok">
               <span>॥ श्री गौरी नमः ॥</span>
