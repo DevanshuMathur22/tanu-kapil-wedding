@@ -8102,7 +8102,7 @@ body {
   .book-front-cover .ganesh-mantra h1 { margin: 5px 0; font-size: clamp(20px, 5vw, 25px); }
   .book-front-cover .ganesh-cover-shlok { margin: 4px auto; font-size: 10px; }
   .book-front-cover .ganesh-mantra > p { margin: 4px 0; font-size: 7px; }
-  .book-front-cover .ganesh-scroll { bottom: 14px; }
+  .book-front-cover .ganesh-scroll { bottom: 34px; }
   .book-front-cover .ganesh-scroll-link { padding: 10px 17px; font-size: 9px; }
 }
 
@@ -8700,5 +8700,131 @@ body {
 
   .nadaswaram-control {
     right: max(12px, calc((100vw - 480px) / 2 + 12px));
+  }
+}
+
+/* Improve text contrast on the warm ivory and cream paper surfaces. */
+.wedding-scene .wedding-heading span,
+.wedding-scene .wedding-heading p,
+.wedding-scene .wedding-date,
+.wedding-scene .wedding-bottom {
+  color: #63451f;
+}
+
+.wedding-scene .wedding-heading h2 { color: #543721; }
+.wedding-scene .wedding-names h1 { color: #68471f; }
+.wedding-scene .wedding-names h1 i { color: #794b2e; }
+.wedding-scene .wedding-message,
+.wedding-scene .wedding-invitation-line { color: #4e3c2b; }
+.wedding-scene .date-display .countdown-heading,
+.wedding-scene .date-display small { color: #694521; }
+.wedding-scene .countdown-unit span { color: #68441f; }
+
+.celebration-scene .celebration-eyebrow,
+.celebration-scene .celebration-subtitle { color: #59432c; }
+.celebration-scene .celebration-intro h2 { color: #5c3e29; }
+.celebration-scene .celebration-divider { color: #79541e; }
+.celebration-scene .mehendi-caption { color: #523b27; }
+.celebration-scene .mehendi-caption h3 { color: #70283a; }
+.celebration-scene .mehendi-caption small { color: #67451f; }
+
+.wedding-day-scene .wedding-day-intro > span,
+.wedding-day-scene .wedding-day-intro > small,
+.wedding-day-scene .wedding-day-date,
+.wedding-day-scene .wedding-carousel-heading > span,
+.wedding-day-scene .wedding-fold-hint {
+  color: #67451f;
+}
+
+.wedding-day-scene .wedding-day-intro p { color: #4f3c2b; }
+.wedding-day-scene .wedding-carousel-heading h3 { color: #513923; }
+.wedding-day-scene .wedding-carousel-heading > div { color: #78521e; }
+.wedding-fold-content .wedding-carousel-date { color: #67451f; }
+.wedding-fold-content .wedding-carousel-time { color: #4e3927; }
+.wedding-fold-content .wedding-fold-detail,
+.wedding-fold-content .wedding-fold-invitation { color: #4c3a29; }
+.wedding-fold-content .wedding-carousel-divider,
+.wedding-fold-content h4 { color: #70491e; }
+
+.wedding-day-venue > span,
+.wedding-day-venue .venue-qr span,
+.wedding-day-venue .venue-rsvp .rsvp-kicker,
+.wedding-day-venue .rsvp-contact-copy small { color: #68471f; }
+.wedding-day-venue h3,
+.wedding-day-venue p,
+.wedding-day-venue .venue-rsvp h4,
+.wedding-day-venue .venue-rsvp .rsvp-note { color: #4d3927; }
+.wedding-day-venue .venue-map-link,
+.wedding-day-venue .rsvp-contact-copy strong { color: #493421; }
+
+.wedding-day-intro > span,
+.wedding-day-intro > small {
+  color: #523820;
+  font-weight: 700;
+}
+
+.wedding-day-intro h2 {
+  color: #84243b;
+  font-weight: 400;
+  text-shadow: 0 1px 0 rgba(255,247,224,.2), 0 2px 5px rgba(76,39,20,.14);
+  max-width: 100%;
+  text-wrap: balance;
+}
+
+.wedding-day-intro .wedding-title-first { color: #84243b; }
+.wedding-day-intro .wedding-title-last { color: #704313; }
+
+.wedding-day-intro p {
+  color: #493624;
+  font-weight: 600;
+  text-shadow: 0 1px 0 rgba(255,248,229,.5);
+}
+
+.wedding-day-intro .wedding-day-date {
+  color: #55371f;
+  font-weight: 800;
+  text-shadow: 0 1px 0 rgba(255,250,232,.6);
+}
+
+.wedding-carousel-heading > span,
+.wedding-fold-hint {
+  color: #503821;
+  font-weight: 700;
+}
+
+.wedding-carousel-heading h3 {
+  color: #483320;
+  font-weight: 600;
+}
+
+.wedding-fold-content .wedding-carousel-date,
+.wedding-fold-content .wedding-carousel-time,
+.wedding-fold-content h4 {
+  font-weight: 700;
+}
+
+.wedding-fold-content .wedding-fold-detail,
+.wedding-fold-content .wedding-fold-invitation {
+  color: #433426;
+  font-weight: 500;
+}
+
+.wedding-day-venue h3,
+.wedding-day-venue .venue-rsvp h4 { font-weight: 700; }
+.wedding-day-venue p,
+.wedding-day-venue .venue-map-link { font-weight: 600; }
+
+@media (max-width: 760px) {
+  .wedding-day-intro h2 {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: clamp(30px, 6.8vw, 48px);
+    letter-spacing: -.035em;
+    line-height: 1.1;
+    text-align: center;
+  }
+
+  .wedding-fold-scene {
+    height: 88svh;
   }
 }

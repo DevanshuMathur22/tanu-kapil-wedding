@@ -103,7 +103,7 @@ export default function WeddingDayScene() {
         <motion.header className="wedding-day-intro" initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.65 }}>
           <span>॥ शुभ विवाह ॥</span>
           <div className="wedding-day-floral">❀　✧　❀</div>
-          <h2>The Wedding Day</h2>
+          <h2><span className="wedding-title-first">The Wedding</span> <span className="wedding-title-last">Day</span></h2>
           <p>A day filled with traditions, blessings and celebrations.</p>
           <div className="wedding-day-date">02 FEBRUARY 2027</div>
           <small>TUESDAY · KIRAN PARADISE · JAIPUR</small>

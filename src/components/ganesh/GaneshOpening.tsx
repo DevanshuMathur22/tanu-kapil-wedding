@@ -169,13 +169,6 @@ export default function GaneshOpening({ onNext }: { onNext: () => void }) {
 
         </motion.button>
       )}
-      {bookOpening && !bookOpened && (
-        <div className="wedding-rocket-fireworks" aria-hidden="true">
-          <span className="rocket-launch rocket-left"><i /></span>
-          <span className="rocket-launch rocket-center"><i /></span>
-          <span className="rocket-launch rocket-right"><i /></span>
-        </div>
-      )}
     </main>
   );
 }
