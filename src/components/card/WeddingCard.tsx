@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import GaneshOpening from "@/components/ganesh/GaneshOpening";
+import NadaswaramToggle from "@/components/audio/NadaswaramToggle";
 
 const InvitationReveal = dynamic(() => import("@/components/invitation/InvitationReveal"));
 const CelebrationScene = dynamic(() => import("@/components/celebrations/CelebrationScene"));
@@ -33,7 +34,8 @@ export default function WeddingCard() {
             </>
           )}
         </div>
-      </div>
+        </div>
+      <NadaswaramToggle />
     </main>
   );
 }

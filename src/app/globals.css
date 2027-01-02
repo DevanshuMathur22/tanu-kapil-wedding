@@ -267,6 +267,130 @@ body {
   }
 }
 
+/* Gentle page turn, photo reveal, sangeet lights and a scroll guide */
+.wedding-page-turn-shade {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  background: linear-gradient(108deg, rgba(255,247,226,.92), rgba(221,187,125,.22) 48%, rgba(125,89,52,.03));
+  box-shadow: inset -28px 0 36px rgba(102,71,40,.13);
+  pointer-events: none;
+}
+
+.celebration-inner { position: relative; z-index: 1; }
+.celebration-lights { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
+.twinkle-light {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffdfa0;
+  box-shadow: 0 0 8px 2px rgba(255,205,111,.5), 0 0 17px rgba(211,151,64,.25);
+  opacity: .3;
+  animation: sangeetTwinkle 3.2s ease-in-out infinite;
+}
+.light-a { top: 12%; left: 8%; animation-delay: -.4s; }
+.light-b { top: 19%; left: 87%; animation-delay: -1.7s; }
+.light-c { top: 32%; left: 18%; animation-delay: -2.4s; }
+.light-d { top: 39%; left: 92%; animation-delay: -.9s; }
+.light-e { top: 52%; left: 6%; animation-delay: -2.1s; }
+.light-f { top: 57%; left: 95%; animation-delay: -.2s; }
+.light-g { top: 68%; left: 13%; animation-delay: -1.4s; }
+.light-h { top: 73%; left: 88%; animation-delay: -2.7s; }
+.light-i { top: 84%; left: 5%; animation-delay: -.7s; }
+.light-j { top: 87%; left: 94%; animation-delay: -1.9s; }
+.light-k { top: 24%; left: 50%; animation-delay: -2.9s; }
+.light-l { top: 92%; left: 52%; animation-delay: -1.1s; }
+@keyframes sangeetTwinkle {
+  0%, 100% { opacity: .2; transform: scale(.72); }
+  50% { opacity: .8; transform: scale(1.08); }
+}
+
+.wedding-scroll-progress {
+  position: absolute;
+  top: 20svh;
+  left: max(9px, calc((100% - 720px) / 2 - 25px));
+  width: 3px;
+  height: 60svh;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(157,117,61,.18);
+  box-shadow: 0 0 0 1px rgba(255,248,225,.58);
+}
+.wedding-scroll-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(#c39549, #a73d4c 72%, #d5a956);
+  transform-origin: top center;
+  box-shadow: 0 0 8px rgba(177,123,48,.35);
+}
+
+.wedding-day-venue .venue-diya-glow {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 8px;
+  color: #b88031;
+  font-size: 27px;
+  line-height: 1;
+  letter-spacing: 0;
+  filter: drop-shadow(0 0 4px rgba(239,176,68,.45));
+  animation: venueFlameGlow 2.8s ease-in-out infinite;
+}
+@keyframes venueFlameGlow {
+  0%, 100% { filter: drop-shadow(0 0 3px rgba(239,176,68,.35)); }
+  50% { filter: drop-shadow(0 0 10px rgba(239,176,68,.75)); }
+}
+
+@media (max-width: 600px) {
+  .wedding-scroll-progress { left: 8px; width: 2px; }
+  .twinkle-light:nth-of-type(even) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wedding-page-turn-shade { display: none; }
+  .twinkle-light, .wedding-day-venue .venue-diya-glow { animation: none; }
+}
+
+.nadaswaram-control {
+  position: fixed;
+  z-index: 1000;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid rgba(151,107,49,.72);
+  border-radius: 999px;
+  background: rgba(255,247,225,.92);
+  color: #80552f;
+  box-shadow: 0 5px 18px rgba(78,53,29,.16), inset 0 0 0 2px rgba(255,255,255,.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font: 700 9px Georgia, serif;
+  letter-spacing: 1.35px;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+.nadaswaram-control:hover { transform: translateY(-1px); background: #fffaf0; }
+.nadaswaram-control[aria-pressed="true"] { background: #842d41; color: #fff1d4; border-color: #d2a557; }
+.nadaswaram-control > span { font-size: 15px; line-height: 1; }
+.nadaswaram-control:focus-visible { outline: 2px solid #842d41; outline-offset: 3px; }
+.nadaswaram-status { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (max-width: 600px) {
+  .nadaswaram-control { top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); min-height: 40px; padding: 0 12px; font-size: 8px; letter-spacing: 1px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nadaswaram-control { transition: none; }
+}
+
 /* ORIGINAL GANESH IMAGE */
 .ganesh-image-wrap {
   width: 100%;
@@ -7369,15 +7493,35 @@ body {
 
 .wedding-day-floral {
   margin: 18px 0 12px;
-  color: #b48642;
+  color: #a33e4d;
   font-size: 27px;
   letter-spacing: 9px;
+  text-shadow: 0 2px 8px rgba(194,144,68,.2);
 }
 
 .wedding-day-intro h2 {
-  color: #805b3a;
+  width: fit-content;
+  margin-inline: auto;
+  padding-bottom: 11px;
+  color: #873247;
+  background: linear-gradient(100deg, #782b43 10%, #a5404e 48%, #a8742d 92%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
   font: italic 400 clamp(39px, 7vw, 64px) Georgia, serif;
-  text-shadow: 0 3px 14px rgba(143,92,43,.1);
+  text-shadow: 0 3px 14px rgba(143,92,43,.08);
+  position: relative;
+}
+
+.wedding-day-intro h2::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  width: 60%;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #c89a4c 28%, #a8424b 50%, #c89a4c 72%, transparent);
 }
 
 .wedding-day-intro p {
@@ -7393,7 +7537,7 @@ body {
   border: 1px solid #c6974c;
   border-radius: 999px;
   background: linear-gradient(135deg, #fff8e8, #f5e2bd 52%, #fff8e8);
-  color: #80552f;
+  color: #7d2f43;
   font: 700 clamp(15px, 2.5vw, 20px) Georgia, serif;
   letter-spacing: clamp(2px, .45vw, 4px);
   box-shadow: 0 8px 22px rgba(164,119,53,.12), inset 0 0 0 4px rgba(255,255,255,.55);
@@ -8038,22 +8182,22 @@ body {
 .wedding-fold-scene {
   position: relative;
   display: block;
-  height: 116svh;
+  height: 100svh;
   margin: 0;
   perspective: 1400px;
 }
 
 .wedding-fold-card {
   position: sticky;
-  top: 7svh;
+  top: 2svh;
   display: grid;
-  grid-template-rows: 39% 61%;
+  grid-template-rows: 58% 42%;
   width: min(calc(100% - 72px), 680px);
-  height: min(84svh, 850px);
-  min-height: min(570px, 84svh);
+  height: min(96svh, 980px);
+  min-height: min(680px, 96svh);
   margin: 0 auto;
   overflow: hidden;
-  border: 1px solid #b98736;
+  border: 2px solid #b98736;
   border-radius: 28px;
   background: linear-gradient(145deg, #fff9e9, #f1dfbd 60%, #fff7e4);
   box-shadow: 0 26px 55px rgba(68,43,27,.18), inset 0 0 0 5px rgba(255,252,239,.76);
@@ -8072,12 +8216,47 @@ body {
   pointer-events: none;
 }
 
+.wedding-fold-card::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  inset: 12px;
+  border: 1px solid rgba(255,248,224,.82);
+  border-radius: 17px;
+  pointer-events: none;
+}
+
+.wedding-fold-floral-frame {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: .88;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 .wedding-fold-photo {
   position: relative;
   min-height: 0;
   overflow: hidden;
-  border-bottom: 1px solid rgba(169,119,47,.7);
-  background: radial-gradient(circle, #fff8e8, #e7d2aa);
+  border: 2px solid #c08a32;
+  border-radius: 48% 48% 10px 10px / 24% 24% 10px 10px;
+  background: radial-gradient(ellipse at 50% 18%, #fff8e8, #ead5ad 72%, #c9974c);
+  box-shadow: inset 0 0 0 5px rgba(255,246,216,.8), inset 0 0 0 7px rgba(154,100,39,.34);
+}
+
+.wedding-fold-photo::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 9px;
+  border: 1px solid rgba(255,239,188,.9);
+  border-radius: 46% 46% 7px 7px / 22% 22% 7px 7px;
+  box-shadow: inset 0 0 0 2px rgba(164,111,43,.32);
+  pointer-events: none;
 }
 
 .wedding-fold-photo img {
@@ -8085,8 +8264,9 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 38%;
-  filter: saturate(.84) sepia(.055) contrast(1.025);
+  object-position: center;
+  background: linear-gradient(145deg, #ead9b6, #d7c49b);
+  filter: saturate(1.04) contrast(1.025);
 }
 
 .wedding-fold-photo img.vidaai-photo { object-position: center 55%; }
@@ -8100,39 +8280,30 @@ body {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 2;
   background: linear-gradient(135deg, rgba(186,139,67,.11), transparent 48%, rgba(126,45,63,.075)), linear-gradient(transparent 45%, rgba(54,35,23,.3));
   pointer-events: none;
 }
 
-.wedding-fold-eyebrow,
-.wedding-fold-count {
-  position: absolute;
-  z-index: 2;
-  top: 22px;
-  padding: 9px 14px;
-  border: 1px solid rgba(255,241,206,.85);
-  border-radius: 999px;
-  background: rgba(91,57,31,.66);
-  color: #fff6df;
+.wedding-fold-eyebrow {
+  display: block;
+  margin: 0 auto 8px;
+  color: #a87938;
   font: 600 9px Georgia, serif;
-  letter-spacing: 2px;
-  backdrop-filter: blur(8px);
+  letter-spacing: 2.6px;
 }
 
-.wedding-fold-eyebrow { left: 22px; }
-.wedding-fold-count { right: 22px; }
-
 .wedding-fold-content {
+  position: relative;
+  z-index: 1;
   min-height: 0;
-  overflow-y: auto;
-  padding: clamp(20px, 3.2vh, 34px) clamp(22px, 4vw, 48px) 28px;
+  overflow: visible;
+  padding: clamp(20px, 3.2vh, 34px) clamp(22px, 4vw, 48px) 42px;
   background:
     radial-gradient(circle at 10% 20%, rgba(196,146,67,.1) 0 1px, transparent 2px),
     linear-gradient(145deg, #fff9e9, #fff5df 52%, #f4e3c5);
   background-size: 36px 39px, auto;
   text-align: center;
-  scrollbar-width: thin;
-  scrollbar-color: #c69b59 transparent;
 }
 
 .wedding-fold-content .wedding-carousel-date {
@@ -8170,29 +8341,39 @@ body {
 }
 
 .wedding-fold-detail { color: #92704a; font-style: italic; }
-.wedding-fold-content .wedding-carousel-divider { margin: 10px; color: #ac7d3d; }
+.wedding-fold-content .wedding-carousel-divider { margin: 10px; color: #ac7d3d; letter-spacing: 3px; }
 .wedding-fold-content h4 { margin: 8px 0 4px; color: #805b37; font: 600 17px Georgia, serif; }
 
 @media (max-width: 600px) {
   .wedding-fold-hint { margin: 13px auto 20px; font-size: 9px; letter-spacing: 2px; }
-  .wedding-fold-scene { height: 110svh; }
+  .wedding-fold-scene { height: 100svh; }
   .wedding-fold-card {
-    top: 5svh;
-    grid-template-rows: 34% 66%;
+    top: 2svh;
+    grid-template-rows: min(46svh, 470px) minmax(50svh, auto);
     width: calc(100% - 38px);
-    height: 84svh;
-    min-height: min(540px, 84svh);
+    height: auto;
+    min-height: min(680px, 96svh);
     border-radius: 22px;
   }
   .wedding-fold-card::before { inset: 5px; border-radius: 16px; }
-  .wedding-fold-eyebrow, .wedding-fold-count { top: 15px; padding: 8px 10px; font-size: 8px; letter-spacing: 1.2px; }
-  .wedding-fold-eyebrow { left: 14px; }
-  .wedding-fold-count { right: 14px; }
-  .wedding-fold-content { padding: 17px 17px 22px; }
+  .wedding-fold-card::after { inset: 9px; border-radius: 13px; }
+  .wedding-fold-photo { border-radius: 47% 47% 8px 8px / 22% 22% 8px 8px; }
+  .wedding-fold-photo::before { inset: 7px; border-radius: 45% 45% 5px 5px / 20% 20% 5px 5px; }
+  .wedding-fold-eyebrow { margin-bottom: 5px; font-size: 8px; letter-spacing: 2px; }
+  .wedding-fold-content { min-height: 50svh; overflow: visible; padding: 17px 17px 42px; }
   .wedding-fold-content h3 { font-size: clamp(25px, 7vw, 33px); }
   .wedding-fold-detail, .wedding-fold-invitation { font-size: 13px; line-height: 1.55; }
   .wedding-fold-content h4 { font-size: 15px; }
   .wedding-petal:nth-of-type(n + 9) { display: none; }
+}
+
+@media (min-width: 601px) {
+  .wedding-fold-card {
+    grid-template-rows: min(50svh, 540px) minmax(46svh, auto);
+    height: auto;
+  }
+
+  .wedding-fold-content { overflow: visible; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -8205,11 +8386,11 @@ body {
 .celebration-scene,
 .wedding-day-scene,
 .ganesh-opening.book-cover-active {
-  background-color: #fff2d5;
+  background-color: #f1e1c2;
   background-image:
     radial-gradient(circle at 12% 18%, rgba(164,119,54,.2) 0 1px, transparent 1.7px),
     radial-gradient(circle at 86% 76%, rgba(114,132,94,.16) 0 1px, transparent 1.8px),
-    linear-gradient(108deg, #f3dfb8 0%, #fff2d5 48%, #d9dfc7 100%);
+    linear-gradient(108deg, #ead5aa 0%, #f4e6c8 48%, #d0d9bf 100%);
   background-size: 34px 36px, 42px 39px, 100% 100%;
   background-attachment: scroll, scroll, fixed;
 }
@@ -8221,5 +8402,303 @@ body {
   .wedding-day-scene,
   .ganesh-opening.book-cover-active {
     background-attachment: scroll;
+  }
+}
+
+/* Event cards borrow the rich, illustrated invitation palettes from the references. */
+.wedding-fold-card {
+  border-color: var(--event-gold, #b98736);
+  background: linear-gradient(145deg, var(--event-paper, #fff9e9), var(--event-wash, #f1dfbd) 58%, var(--event-paper, #fff7e4));
+  box-shadow: 0 26px 55px rgba(68,43,27,.18), inset 0 0 0 5px color-mix(in srgb, var(--event-paper, #fff9e9) 80%, white);
+}
+
+.wedding-fold-photo {
+  border-color: var(--event-gold, #c08a32);
+  background: radial-gradient(ellipse at 50% 18%, var(--event-paper, #fff8e8), var(--event-wash, #ead5ad) 72%, var(--event-gold, #c9974c));
+}
+
+.wedding-fold-content {
+  background:
+    radial-gradient(circle at 10% 20%, color-mix(in srgb, var(--event-accent, #9a3a4c) 12%, transparent) 0 1px, transparent 2px),
+    linear-gradient(145deg, var(--event-paper, #fff9e9), var(--event-wash, #fff0d6) 52%, var(--event-paper, #f4e3c5));
+}
+
+.wedding-fold-eyebrow {
+  width: fit-content;
+  padding: 8px 17px;
+  border: 1px solid color-mix(in srgb, var(--event-gold, #c6974c) 70%, white);
+  border-radius: 999px;
+  background: var(--event-accent, #805b37);
+  color: var(--event-label, #fff7e4);
+  box-shadow: 0 5px 14px color-mix(in srgb, var(--event-accent, #805b37) 18%, transparent);
+}
+
+.wedding-fold-content h3 { color: var(--event-accent, #7e2d3f); }
+.wedding-fold-content .wedding-carousel-time {
+  border-color: var(--event-gold, #c69a54);
+  color: var(--event-accent, #80552f);
+  background: color-mix(in srgb, var(--event-paper, #fff4d9) 84%, white);
+}
+.wedding-fold-detail { color: var(--event-detail, #92704a); }
+.wedding-fold-content .wedding-carousel-divider,
+.wedding-fold-content h4 { color: var(--event-gold, #ac7d3d); }
+
+.wedding-fold-card[data-theme="ganesh"] { --event-accent:#812d43; --event-gold:#c6974c; --event-paper:#f3e7cc; --event-wash:#e6d0a7; --event-label:#fff5e0; --event-detail:#876a4a; }
+.wedding-fold-card[data-theme="bindayak"] { --event-accent:#526a4c; --event-gold:#b58a4d; --event-paper:#ece8cf; --event-wash:#d8d4b1; --event-label:#fff8e4; --event-detail:#697451; }
+.wedding-fold-card[data-theme="breakfast"] { --event-accent:#9a493f; --event-gold:#ce9d57; --event-paper:#f3e1cd; --event-wash:#e8c2a4; --event-label:#fff7e8; --event-detail:#94694e; }
+.wedding-fold-card[data-theme="haldi"] { --event-accent:#a46020; --event-gold:#d5a343; --event-paper:#f3e3ae; --event-wash:#e4bf63; --event-label:#fff8e6; --event-detail:#94713b; }
+.wedding-fold-card[data-theme="lunch"] { --event-accent:#55734d; --event-gold:#b99559; --event-paper:#eae7cf; --event-wash:#cbd2ac; --event-label:#fff8e8; --event-detail:#6f7657; }
+.wedding-fold-card[data-theme="bhaat"] { --event-accent:#974956; --event-gold:#c9a064; --event-paper:#f0ddd2; --event-wash:#e3b8b1; --event-label:#fff8eb; --event-detail:#8a695c; }
+.wedding-fold-card[data-theme="dinner"] { --event-accent:#71394f; --event-gold:#d1a253; --event-paper:#ecddcf; --event-wash:#d6b39c; --event-label:#fff6e5; --event-detail:#81624f; }
+.wedding-fold-card[data-theme="baraat"] { --event-accent:#344a68; --event-gold:#d0a24f; --event-paper:#e3e2d8; --event-wash:#b9c2d1; --event-label:#fff8e8; --event-detail:#687184; }
+.wedding-fold-card[data-theme="vidaai"] { --event-accent:#955968; --event-gold:#c6a16c; --event-paper:#f0ddd6; --event-wash:#e2bfc0; --event-label:#fff8f0; --event-detail:#8a6f74; }
+
+/* Clear, keepsake-style venue and RSVP panel */
+.wedding-day-venue .venue-rsvp-layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+  width: min(100%, 690px);
+  margin: 26px auto 30px;
+  padding: 13px;
+  overflow: hidden;
+  border: 1px solid #bd965e;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #e8d8b8, #f0e2c4 48%, #dce0ca);
+  box-shadow: 0 16px 35px rgba(81,57,31,.13), inset 0 0 0 4px rgba(255,246,224,.55);
+}
+
+.wedding-day-venue .venue-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 22px 16px;
+  border: 1px solid rgba(173,132,68,.38);
+  border-radius: 17px;
+  background: rgba(248,239,218,.74);
+}
+
+.wedding-day-venue .venue-qr img {
+  width: clamp(128px, 17vw, 158px);
+  height: clamp(128px, 17vw, 158px);
+  padding: 8px;
+  border: 1px solid #bd985f;
+  border-radius: 13px;
+  background: #f8f0df;
+  box-shadow: 0 5px 14px rgba(72,53,31,.13);
+}
+
+.wedding-day-venue .venue-qr span {
+  color: #765839;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.wedding-day-venue .venue-rsvp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 17px clamp(16px, 3vw, 30px);
+  border: 0;
+  border-top: 1px solid rgba(153,112,58,.34);
+  text-align: center;
+}
+
+.wedding-day-venue .venue-rsvp .rsvp-kicker {
+  color: #966d36;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2.8px;
+}
+
+.wedding-day-venue .venue-rsvp h4 {
+  margin: 8px 0 2px;
+  color: #74384a;
+  font-size: clamp(21px, 3vw, 27px);
+}
+
+.wedding-day-venue .venue-rsvp .rsvp-note {
+  margin: 0 0 12px;
+  color: #78634b;
+  font-size: 12px;
+  font-style: italic;
+}
+
+.wedding-day-venue .venue-rsvp .rsvp-phone {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 9px;
+  width: min(100%, 460px);
+  margin: 5px 0;
+  padding: 9px 11px;
+  border: 1px solid rgba(176,139,83,.37);
+  border-radius: 12px;
+  background: rgba(251,245,230,.8);
+  color: #614d3a;
+  text-decoration: none;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.wedding-day-venue .rsvp-contact-icon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 50%;
+  background: #ead8b5;
+  color: #7c4a4b;
+  font-size: 15px;
+}
+
+.wedding-day-venue .rsvp-contact-copy { display: grid; gap: 2px; min-width: 0; }
+.wedding-day-venue .rsvp-contact-copy small { color: #9b784c; font-size: 8px; letter-spacing: 1.6px; }
+.wedding-day-venue .rsvp-contact-copy strong { color: #614d3a; font: 600 13px Georgia, serif; letter-spacing: .4px; }
+.wedding-day-venue .rsvp-contact-arrow { color: #a27a43; font-size: 15px; }
+.wedding-day-venue .venue-rsvp .rsvp-phone:hover { transform: translateY(-1px); border-color: #a47d46; background: #fff9eb; }
+
+.wedding-day-venue .venue-rsvp .rsvp-whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 43px;
+  width: min(100%, 460px);
+  margin-top: 10px;
+  padding: 10px 13px;
+  border: 1px solid #547658;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #496b50, #35563f);
+  color: #fff7e4;
+  box-shadow: 0 6px 14px rgba(52,82,58,.2);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.25px;
+  text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+.wedding-day-venue .venue-rsvp .rsvp-whatsapp:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 9px 18px rgba(52,82,58,.25); }
+
+@media (max-width: 600px) {
+  .wedding-day-venue .venue-rsvp-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    width: 100%;
+    margin: 18px auto 23px;
+    padding: 10px;
+    border-radius: 19px;
+  }
+
+  .wedding-day-venue .venue-qr { gap: 9px; padding: 13px; border-radius: 13px; }
+  .wedding-day-venue .venue-qr img { width: 132px; height: 132px; }
+  .wedding-day-venue .venue-rsvp { padding: 15px 4px 4px; border: 0; border-top: 1px solid rgba(153,112,58,.34); }
+  .wedding-day-venue .venue-rsvp h4 { font-size: 23px; }
+  .wedding-day-venue .venue-rsvp .rsvp-note { margin-bottom: 10px; }
+  .wedding-day-venue .venue-rsvp .rsvp-phone { padding: 8px 10px; }
+  .wedding-day-venue .venue-rsvp .rsvp-whatsapp { min-height: 44px; }
+}
+
+.wedding-day-venue .venue-rsvp-layout::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 5px;
+  border: 1px solid rgba(255,248,226,.62);
+  border-radius: 19px;
+  pointer-events: none;
+}
+
+.wedding-day-venue .venue-rsvp-layout::after {
+  content: "✧";
+  position: absolute;
+  z-index: 4;
+  top: 1px;
+  left: 50%;
+  color: #a37a42;
+  font-size: 14px;
+  text-shadow: 0 1px 5px rgba(255,249,229,.8);
+  pointer-events: none;
+  animation: rsvp-ornament-drift 3.8s ease-in-out infinite;
+}
+
+.wedding-day-venue .venue-qr-code {
+  padding: 5px;
+  border-radius: 17px;
+  animation: rsvp-qr-glow 4s ease-in-out infinite;
+}
+
+@keyframes rsvp-ornament-drift {
+  0%, 100% { opacity: .62; transform: translate(-50%, 0) rotate(0deg); }
+  50% { opacity: 1; transform: translate(-50%, 2px) rotate(12deg); }
+}
+
+@keyframes rsvp-qr-glow {
+  0%, 100% { box-shadow: 0 0 0 rgba(191,151,87,0); }
+  50% { box-shadow: 0 0 18px rgba(191,151,87,.24); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wedding-day-venue .venue-rsvp-layout::after,
+  .wedding-day-venue .venue-qr-code { animation: none; }
+}
+
+.combined-date-reveal {
+  width: min(86%, 600px);
+  margin: 12px auto 4px;
+  padding: 0 0 13px;
+}
+
+.combined-date-content .date-display {
+  margin: 12px auto 16px;
+  padding: 10px clamp(14px, 3vw, 28px) 11px;
+}
+
+.combined-date-content .countdown-grid { width: min(100%, 600px); }
+.combined-date-content .countdown-unit { min-height: clamp(66px, 9vw, 92px); }
+
+.date-scratch-cover {
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 5px rgba(255,238,190,.4), inset 0 0 0 8px rgba(118,35,53,.36), 0 8px 18px rgba(87,42,28,.13);
+}
+
+.date-scratch-cover > strong {
+  font-size: clamp(15px, 2.5vw, 21px);
+  letter-spacing: clamp(1px, .45vw, 3px);
+}
+
+@media (max-width: 600px) {
+  .combined-date-reveal { width: 88%; padding-bottom: 9px; }
+  .combined-date-content .date-display { margin: 9px auto 12px; padding: 8px 12px 9px; }
+  .combined-date-content .countdown-unit { min-height: 66px; }
+  .date-scratch-cover { border-radius: 15px; gap: 7px; }
+  .date-scratch-cover > strong { font-size: 15px; letter-spacing: 1.3px; }
+  .date-scratch-cover > span { font-size: 10px; letter-spacing: 2px; }
+  .date-scratch-cover .date-scratch-ornament { font-size: 22px; }
+}
+
+@media (min-width: 701px) {
+  body {
+    background: linear-gradient(120deg, #d9cbaa, #eee2c9 48%, #d6ddc8);
+  }
+
+  .wedding-card-shell {
+    width: min(100%, 480px);
+    margin: 0 auto;
+    border-right: 1px solid rgba(157,119,62,.38);
+    border-left: 1px solid rgba(157,119,62,.38);
+    box-shadow: 0 0 48px rgba(67,49,31,.12);
+  }
+
+  .nadaswaram-control {
+    right: max(12px, calc((100vw - 480px) / 2 + 12px));
   }
 }

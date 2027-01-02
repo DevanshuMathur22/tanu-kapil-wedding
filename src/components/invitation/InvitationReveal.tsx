@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 
 
@@ -24,6 +24,7 @@ const calendarInvite = [
 ].join("\r\n");
 
 export default function InvitationReveal() {
+  const reduceMotion = useReducedMotion();
   const [dateRevealStep, setDateRevealStep] = useState(0);
   const [shareStatus, setShareStatus] = useState("");
   const scratchCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -153,6 +154,15 @@ export default function InvitationReveal() {
 
   return (
     <section id="invitation" className="wedding-scene">
+      <motion.div
+        className="wedding-page-turn-shade"
+        aria-hidden="true"
+        style={{ transformPerspective: 1100 }}
+        initial={reduceMotion ? false : { opacity: .42, rotateY: -48 }}
+        whileInView={{ opacity: 0, rotateY: 0 }}
+        viewport={{ once: true, amount: .12 }}
+        transition={{ duration: .85, ease: [0.22, .7, .25, 1] }}
+      />
       <div className="wedding-grain" />
       <div className="wedding-aura" />
 

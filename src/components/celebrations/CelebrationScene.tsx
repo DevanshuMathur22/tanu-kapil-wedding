@@ -1,12 +1,31 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 export default function CelebrationScene() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section id="celebrations" className="celebration-scene">
+      <motion.div
+        className="wedding-page-turn-shade"
+        aria-hidden="true"
+        style={{ transformPerspective: 1100 }}
+        initial={reduceMotion ? false : { opacity: 0.42, rotateY: -48 }}
+        whileInView={{ opacity: 0, rotateY: 0 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.85, ease: [0.22, 0.7, 0.25, 1] }}
+      />
       <div className="celebration-grain" />
+      <div className="celebration-lights" aria-hidden="true">
+        <i className="twinkle-light light-a" /><i className="twinkle-light light-b" />
+        <i className="twinkle-light light-c" /><i className="twinkle-light light-d" />
+        <i className="twinkle-light light-e" /><i className="twinkle-light light-f" />
+        <i className="twinkle-light light-g" /><i className="twinkle-light light-h" />
+        <i className="twinkle-light light-i" /><i className="twinkle-light light-j" />
+        <i className="twinkle-light light-k" /><i className="twinkle-light light-l" />
+      </div>
       <div className="celebration-inner">
         <motion.div
           className="celebration-intro"
@@ -59,7 +78,13 @@ export default function CelebrationScene() {
             <span className="mehendi-frame-rail rail-left">✿<i>✧</i>❧<i>✧</i>❀</span>
             <span className="mehendi-frame-rail rail-right">✿<i>✧</i>❧<i>✧</i>❀</span>
           </div>
-          <div className="mehendi-artwork">
+          <motion.div
+            className="mehendi-artwork"
+            initial={reduceMotion ? false : { opacity: 0, scale: .975 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, amount: .18 }}
+            transition={{ duration: .75, ease: "easeOut" }}
+          >
             <Image
               src="/mehendi-ceremony.jpg"
               alt="Traditional Mehendi ceremony with floral swing and bride"
@@ -74,7 +99,7 @@ export default function CelebrationScene() {
               <p>सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके।</p>
               <p>शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते॥</p>
             </div>
-          </div>
+          </motion.div>
           <div className="mehendi-caption">
             
             <h3>Mehendi Ceremony</h3>
